@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Master - Aprenda a Digitar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <h1>Typing Master</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="lang-selector">
+                        <button id="lang-pt" class="lang-btn active" onclick="changeLanguage('pt')">PT</button>
+                        <button id="lang-en" class="lang-btn" onclick="changeLanguage('en')">EN</button>
+                        <button id="lang-es" class="lang-btn" onclick="changeLanguage('es')">ES</button>
+                    </div>
+                    <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
+                        🌙
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div id="home-view" class="view active">
+            <div class="container">
+                <section class="hero">
+                    <h2>Bem-vindo ao Typing Master</h2>
+                    <p>Aprenda a digitar rápido e com precisão através de lições estruturadas e exercícios progressivos.</p>
+                    <button class="btn btn-primary" onclick="startFirstLesson()">Começar Agora</button>
+                </section>
+
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Lições Completadas</div>
+                        <div class="stat-value" id="stat-lessons">0</div>
+                        <div class="stat-info">de 6 lições</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Exercícios Feitos</div>
+                        <div class="stat-value" id="stat-exercises">0</div>
+                        <div class="stat-info">exercícios</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Velocidade Média</div>
+                        <div class="stat-value" id="stat-wpm">0</div>
+                        <div class="stat-info">palavras por minuto</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Precisão Média</div>
+                        <div class="stat-value" id="stat-accuracy">0%</div>
+                        <div class="stat-info">acurácia</div>
+                    </div>
+                </section>
+
+                <section class="lessons-section">
+                    <h3>Escolha uma Lição</h3>
+                    <div id="lessons-list" class="lessons-grid"></div>
+                </section>
+            </div>
+        </div>
+
+        <div id="lesson-view" class="view">
+            <div class="container">
+                <button class="btn-back" onclick="backToHome()">← Voltar</button>
+                
+                <div class="lesson-container">
+                    <aside class="lesson-sidebar">
+                        <h3>Lições</h3>
+                        <div id="sidebar-lessons" class="sidebar-lessons"></div>
+                    </aside>
+
+                    <div class="lesson-main">
+                        <div id="lesson-info" class="lesson-info"></div>
+
+                        <div class="exercise-nav">
+                            <h3 id="exercise-title">Exercício 1 de 3</h3>
+                            <div class="progress-bar">
+                                <div id="exercise-progress" class="progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <div id="exercise-list" class="exercise-list"></div>
+
+                        <button class="btn btn-primary w-full" onclick="startExercise()">
+                            Começar Exercício
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="exercise-view" class="view">
+            <div class="container">
+                <button class="btn-back" onclick="backToLesson()">← Voltar</button>
+
+                <div class="exercise-container">
+                    <div id="exercise-instructions" class="exercise-instructions"></div>
+
+                    <div id="target-text" class="target-text"></div>
+
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Progresso</span>
+                            <span id="progress-count">0 / 0</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="typing-progress" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <textarea 
+                        id="typing-input" 
+                        class="typing-input" 
+                        placeholder="Clique aqui e comece a digitar..."
+                        spellcheck="false"
+                    ></textarea>
+
+                    <div id="exercise-stats" class="stats-grid"></div>
+
+                    <div id="exercise-feedback" class="exercise-feedback"></div>
+
+                    <div class="exercise-controls">
+                        <button class="btn btn-outline" onclick="resetExercise()">
+                            🔄 Recomeçar
+                        </button>
+                        <button id="next-btn" class="btn btn-primary" style="display: none;" onclick="nextExercise()">
+                            Próximo Exercício
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
